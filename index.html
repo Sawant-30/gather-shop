@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATHER — General Goods, Well Made</title>
+<meta name="description" content="GATHER is a small general store for well-made kitchen, home, apparel and stationery goods — catalogued, tagged, and shipped from a single warehouse shelf.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <button class="icon-btn nav__burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <a href="#top" class="nav__logo">
+      GATHER<span>No. 84</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#catalog">Catalog</a>
+      <a href="#promise">Our Promise</a>
+      <a href="#mailing-list">Mailing List</a>
+    </nav>
+
+    <div class="nav__actions">
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search the catalog…" aria-label="Search products">
+      </div>
+      <button class="icon-btn" id="wishlistToggle" aria-label="View wishlist">
+        <i class="fa-regular fa-heart"></i>
+        <span class="badge" id="wishlistCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartToggle" aria-label="View cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">Est. this catalog, No. 84</p>
+      <h1 class="hero__title">General goods,<br>catalogued and<br>well made.</h1>
+      <p class="hero__sub">
+        No seasons, no drops, no algorithm — just a fixed shelf of kitchen,
+        home, apparel and stationery we'd restock ourselves. Every item gets
+        a number, a tag, and a reason for being on the shelf.
+      </p>
+      <div class="hero__cta">
+        <a href="#catalog" class="btn btn--primary">Browse the catalog <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#promise" class="btn btn--ghost">Why we number things</a>
+      </div>
+    </div>
+
+    <div class="hero__tag" aria-hidden="true">
+      <div class="hang-tag hang-tag--hero">
+        <div class="hang-tag__hole"></div>
+        <span class="hang-tag__no">No. 014</span>
+        <div class="hang-tag__art">
+          <i class="fa-solid fa-mug-saucer"></i>
+        </div>
+        <strong class="hang-tag__title">Ash-Glaze Mug</strong>
+        <span class="hang-tag__price">$24</span>
+        <span class="hang-tag__stamp" id="heroStamp">IN&nbsp;STOCK</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORY STRIP ===== -->
+  <section class="cat-strip" id="catalog">
+    <div class="cat-strip__inner">
+      <div class="chips" id="categoryChips"><!-- injected --></div>
+      <div class="sort">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="new">New arrivals</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT GRID ===== -->
+  <section class="section">
+    <div class="section__head">
+      <p class="eyebrow" id="resultCount">84 items on the shelf</p>
+      <h2>The full catalog</h2>
+    </div>
+    <div class="grid" id="productGrid"><!-- injected --></div>
+    <p class="empty-state" id="emptyState" hidden>Nothing on the shelf matches that search. Try another word, or clear the filter.</p>
+  </section>
+
+  <!-- ===== PROMISE / TRUST STRIP ===== -->
+  <section class="promise" id="promise">
+    <div class="promise__inner">
+      <div class="promise__item">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h3>Free shipping over $75</h3>
+        <p>Flat $6 under that. Packed the same day it ships.</p>
+      </div>
+      <div class="promise__item">
+        <i class="fa-solid fa-box-open"></i>
+        <h3>Hand-packed, not machine-sorted</h3>
+        <p>One warehouse, one shelf, one person wrapping your order.</p>
+      </div>
+      <div class="promise__item">
+        <i class="fa-solid fa-rotate-left"></i>
+        <h3>30-day returns</h3>
+        <p>Didn't earn a spot on your shelf? Send it back, no form letter.</p>
+      </div>
+      <div class="promise__item">
+        <i class="fa-solid fa-seedling"></i>
+        <h3>Small batch, on purpose</h3>
+        <p>We restock instead of overproducing. Sometimes items sell out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAILING LIST ===== -->
+  <section class="mailing" id="mailing-list">
+    <div class="mailing__inner">
+      <p class="eyebrow">No spam, just restocks</p>
+      <h2>Join the mailing list</h2>
+      <p>One note a month when something new earns a catalog number.</p>
+      <form class="mailing__form" id="newsletterForm">
+        <input type="email" required placeholder="you@somewhere.com" aria-label="Email address" id="newsletterEmail">
+        <button type="submit" class="btn btn--primary">Sign up</button>
+      </form>
+      <p class="mailing__note" id="newsletterNote" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="nav__logo">GATHER<span>No. 84</span></a>
+      <p>A fixed shelf of general goods. Numbered, tagged, and shipped with care.</p>
+    </div>
+    <div class="footer__links">
+      <div>
+        <h4>Shop</h4>
+        <a href="#catalog">Full catalog</a>
+        <a href="#promise">Shipping &amp; returns</a>
+        <a href="#mailing-list">Mailing list</a>
+      </div>
+      <div>
+        <h4>Store</h4>
+        <a href="#">Our promise</a>
+        <a href="#">Wholesale</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer__social">
+      <h4>Follow the shelf</h4>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span id="year"></span> GATHER General Goods.</span>
+    <span>Catalog No. 84 · Printed digitally.</span>
+  </div>
+</footer>
+
+<!-- ===== CART DRAWER (receipt style) ===== -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer__head">
+    <h3><i class="fa-solid fa-bag-shopping"></i> Your basket</h3>
+    <button class="icon-btn" id="cartClose" aria-label="Close basket"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="receipt">
+    <div class="receipt__top">
+      <strong>GATHER GENERAL GOODS</strong>
+      <span>No. 84 — Order Receipt</span>
+    </div>
+    <div class="receipt__items" id="cartItems"><!-- injected --></div>
+    <div class="receipt__totals">
+      <div><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+      <div><span>Shipping</span><span id="cartShipping">$6.00</span></div>
+      <div class="receipt__total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    </div>
+  </div>
+  <div class="drawer__foot">
+    <button class="btn btn--primary btn--block" id="checkoutBtn">Checkout <i class="fa-solid fa-arrow-right"></i></button>
+    <p class="drawer__hint">Free shipping automatically applied over $75.</p>
+  </div>
+</aside>
+
+<!-- ===== WISHLIST DRAWER ===== -->
+<aside class="drawer" id="wishlistDrawer" aria-hidden="true">
+  <div class="drawer__head">
+    <h3><i class="fa-regular fa-heart"></i> Saved for later</h3>
+    <button class="icon-btn" id="wishlistClose" aria-label="Close wishlist"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="receipt" id="wishlistItems"><!-- injected --></div>
+</aside>
+
+<!-- ===== QUICK VIEW MODAL ===== -->
+<div class="modal" id="quickViewModal" aria-hidden="true">
+  <div class="modal__panel modal__panel--product" id="quickViewPanel"><!-- injected --></div>
+</div>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="modal" id="checkoutModal" aria-hidden="true">
+  <div class="modal__panel modal__panel--checkout">
+    <button class="icon-btn modal__close" id="checkoutClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+
+    <div id="checkoutForm">
+      <p class="eyebrow">Last step</p>
+      <h2>Ship your order</h2>
+      <form id="checkoutFormEl">
+        <div class="field-row">
+          <label>Full name<input type="text" required id="ckName" placeholder="Priya Nightshade"></label>
+        </div>
+        <div class="field-row">
+          <label>Email<input type="email" required id="ckEmail" placeholder="you@somewhere.com"></label>
+        </div>
+        <div class="field-row">
+          <label>Shipping address<input type="text" required id="ckAddress" placeholder="14 Rivet Row, Apt 2"></label>
+        </div>
+        <div class="field-row field-row--split">
+          <label>City<input type="text" required id="ckCity" placeholder="Portland"></label>
+          <label>ZIP / Postal<input type="text" required id="ckZip" placeholder="97201"></label>
+        </div>
+        <div class="field-row field-row--split">
+          <label>Card number<input type="text" required id="ckCard" placeholder="4242 4242 4242 4242" maxlength="19"></label>
+          <label>Expiry<input type="text" required id="ckExpiry" placeholder="MM/YY" maxlength="5"></label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Place order — <span id="ckTotal">$0.00</span></button>
+        <p class="checkout__note">This is a demo store — no real payment is processed.</p>
+      </form>
+    </div>
+
+    <div id="checkoutSuccess" hidden>
+      <div class="stamp-mark">ORDER<br>RECEIVED</div>
+      <h2>Thank you — it's on the shelf, then on its way.</h2>
+      <p id="orderNumber" class="order-number"></p>
+      <p>A confirmation would normally land in your inbox. For this demo, consider it hand-stamped.</p>
+      <button class="btn btn--ghost" id="continueShoppingBtn">Continue browsing</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
